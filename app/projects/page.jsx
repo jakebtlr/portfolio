@@ -427,6 +427,17 @@ export default function ProjectsPage() {
                         />
                     </div>
 
+                    <BulletSection
+                        title="How We Decided What to Build"
+                        items={[
+                            "Set a guiding principle from the research: modernize the site without losing the speed and simplicity its loyal users depend on",
+                            "Turned research findings into 8 How Might We questions, then used Crazy 8s, storyboards, and user flows to generate concepts",
+                            "Scored 5 concepts on a weighted matrix (user impact 40%, feasibility 30%, scope fit 20%, differentiation 10%). Part comparison ranked second at 4.3/5, behind the home page redesign",
+                            "Prioritized with MoSCoW: search, product pages, and cart & checkout were Must Haves, comparison and saved vehicles were Should Haves, and ideas like an interactive car diagram were explicitly out of scope",
+                            "Designed for a vehicle-first information architecture and defined error states up front, such as prompting users to add at least two parts before comparing",
+                        ]}
+                    />
+
                     <div style={{ marginBottom: "1.5rem" }}>
                         <SubHeading>From Insight to Feature</SubHeading>
                         <p style={{ fontSize: "0.85rem", color: "#718096", margin: "0 0 0.75rem 0" }}>
@@ -454,12 +465,56 @@ export default function ProjectsPage() {
                         />
                     </div>
 
+                    <div style={{ marginBottom: "1.5rem" }}>
+                        <SubHeading>Validation & Iteration</SubHeading>
+                        <p style={{ fontSize: "0.85rem", color: "#718096", margin: "0 0 0.75rem 0" }}>
+                            Think-aloud usability testing of the high-fidelity prototype with 6 participants, before development
+                            began.
+                        </p>
+                        <StatGrid
+                            stats={[
+                                {
+                                    value: "95%",
+                                    label: "Average task completion",
+                                    note: "Across four tasks: find and compare parts, save a vehicle, check out, and use advanced search.",
+                                },
+                                {
+                                    value: "100%",
+                                    label: "Completed checkout",
+                                    note: "Rated 1.4 out of 5 on difficulty. “That looks really good. This could be a real website.”",
+                                },
+                                {
+                                    value: "5",
+                                    unit: " of 6",
+                                    label: "Struggled with compare",
+                                    note: "Adding a third part was hidden below the fold. This was the top issue on our priority matrix.",
+                                },
+                                {
+                                    value: "<2.5",
+                                    unit: " min",
+                                    label: "Average time per task",
+                                    note: "Averages ranged from 1:24 to 2:09, with difficulty ratings between 1.4 and 2.2 out of 5.",
+                                },
+                            ]}
+                        />
+                    </div>
+
+                    <BulletSection
+                        title="What Testing Changed"
+                        items={[
+                            "Ranked every issue on a severity × frequency priority matrix so fixes went to what hurt the most users first",
+                            "Compare (top priority): added a “View More” cue and a “Browse to add more products” prompt so users can find the third slot",
+                            "Missing feedback: added success toasts after key actions, since users kept asking “Did that actually save?”",
+                            "Unclear icons: added hover tooltips to the garage icon instead of adding text that would clutter the header",
+                        ]}
+                    />
+
                     <BulletSection
                         title="Product & Delivery"
                         items={[
                             "Interviewed users and helped synthesize the research into personas, a journey map, and How Might We questions that set the design direction",
-                            "Prioritized features with MoSCoW and validated the direction through user testing at multiple levels of fidelity, from wireframes to the working build",
                             "Defined success metrics before building: cut clicks-to-part by 50%, raise conversion from 1–1.5% to 3–4%, lower cart abandonment by 20–30%, and lift satisfaction from 3.0 to 4.2+ out of 5",
+                            "Handed off to development with a design system (color, type, and spacing tokens, 15 components with defined states, and WCAG 4.5:1 text contrast) plus a scoped MVP and later enhancement phases",
                             "Delivered on a 3-sprint roadmap with a risk register, a staging branch with peer review for larger changes, and a shared definition of done",
                             "Presented and live-demoed the final product to faculty and peers, explaining the design decisions and technical tradeoffs behind it",
                         ]}
