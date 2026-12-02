@@ -163,6 +163,42 @@ function TagSection({ title, tags }) {
     );
 }
 
+function StatGrid({ stats }) {
+    return (
+        <div
+            style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gap: "1rem",
+                marginBottom: "1.5rem",
+            }}
+        >
+            {stats.map((stat) => (
+                <div
+                    key={stat.label}
+                    style={{
+                        border: "1px solid #e1e8ed",
+                        borderRadius: "4px",
+                        padding: "1rem",
+                        backgroundColor: "white",
+                    }}
+                >
+                    <div style={{ fontSize: "1.75rem", fontWeight: 600, color: "#1a2332", lineHeight: 1.1 }}>
+                        {stat.value}
+                        {stat.unit && (
+                            <span style={{ fontSize: "0.9rem", fontWeight: 500, color: "#718096" }}>{stat.unit}</span>
+                        )}
+                    </div>
+                    <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#2c3e50", margin: "0.4rem 0 0.25rem" }}>
+                        {stat.label}
+                    </div>
+                    <div style={{ fontSize: "0.85rem", color: "#5a6c7d", lineHeight: "1.5" }}>{stat.note}</div>
+                </div>
+            ))}
+        </div>
+    );
+}
+
 function Figure({ href, src, alt, caption }) {
     return (
         <>
@@ -477,11 +513,11 @@ export default function ProjectsPage() {
                             },
                             {
                                 label: "Success measures",
-                                text: "Perceived understanding, trust calibration, critical evaluation, and usability.",
+                                text: "Perceived understanding, critical evaluation, trust calibration, engagement, and usability.",
                             },
                             {
-                                label: "Deliverable",
-                                text: "A tested prototype and an ACM-format paper with design recommendations for student-facing AI.",
+                                label: "Outcome",
+                                text: "Understanding rated 4.1/5, and most participants preferred the prototype for learning, without finding it cluttered.",
                             },
                         ]}
                     />
@@ -533,22 +569,79 @@ export default function ProjectsPage() {
                         </div>
                     </div>
 
+                    <div style={{ marginBottom: "1.5rem" }}>
+                        <SubHeading>Key Results</SubHeading>
+                        <p style={{ fontSize: "0.85rem", color: "#718096", margin: "0 0 0.75rem 0" }}>
+                            Mean ratings on a 1–5 agreement scale, where 3 is neutral.
+                        </p>
+                        <StatGrid
+                            stats={[
+                                {
+                                    value: "4.1",
+                                    unit: " / 5",
+                                    label: "Perceived understanding",
+                                    note: "Participants felt they understood the answer and could explain its reasoning. These were the highest-rated items.",
+                                },
+                                {
+                                    value: "3.7",
+                                    unit: " / 5",
+                                    label: "Engagement",
+                                    note: "Participants spent more time thinking about the answer than they would with a standard AI tool.",
+                                },
+                                {
+                                    value: "3.9",
+                                    unit: " / 5",
+                                    label: "Ease of use",
+                                    note: "The four added features were easy to use.",
+                                },
+                                {
+                                    value: "2.4",
+                                    unit: " / 5",
+                                    label: "Felt cluttered",
+                                    note: "Lower is better. The worry that four new features would overwhelm users mostly did not happen.",
+                                },
+                            ]}
+                        />
+                    </div>
+
+                    <BulletSection
+                        title="What I Learned"
+                        items={[
+                            "Most participants preferred the prototype over their usual AI tool for tasks where they genuinely need to understand something",
+                            "Only a minority felt more confident in the prototype's accuracy, even though they rated it higher on understanding. That is the intended result: the confidence indicator encouraged healthy skepticism instead of moving blind trust to a new tool",
+                            "Step-by-step reasoning was the feature participants found most useful, followed by reflection prompts and explicit assumptions, which makes it the clearest candidate to prioritize",
+                            "The weakest result was willingness to question or verify the answer (3.1 / 5, just above neutral), so visible reasoning alone does not make students check the answer",
+                            "One participant found the assumptions panel useful only for some questions, which points to features that adapt to the question rather than always showing all four",
+                        ]}
+                    />
+
                     <BulletSection
                         title="Discovery & Approach"
                         items={[
-                            "Grounded the problem in a 20-source literature review before designing anything",
-                            "Defined success up front as four measures (perceived understanding, trust calibration, critical evaluation, and usability) so the solution could be judged on evidence",
-                            "Chose a within-subjects comparison against the AI tools students already use, so every participant judged both experiences directly",
-                            "Turned the findings into concrete design recommendations a product team could act on",
+                            "Grounded the problem in a 20-source literature review before designing anything, and tied each feature to prior research",
+                            "Defined success up front as five measures (perceived understanding, critical evaluation, trust calibration, engagement, and usability) so the solution could be judged on evidence",
+                            "Kept the prototype in a familiar chatbot layout so the study measured the new features, not an unfamiliar interface",
+                            "Ran a within-subjects A/B comparison against each participant's own AI tool, using the same complex, multi-cause question in both",
+                            "Turned the findings into design recommendations a product team could act on, plus guidance for schools choosing which AI tools to endorse",
                         ]}
                     />
 
                     <BulletSection
                         title="Design & Research Execution"
                         items={[
-                            "Designed a high-fidelity, interactive Figma prototype integrating the four sense-making features into an AI chatbot interface",
-                            "Conducted the within-subjects user study and analyzed the results across all four measures",
-                            "Wrote a full ACM-format research paper combining the literature review, study findings, and recommendations",
+                            "Designed a high-fidelity, interactive Figma prototype with a confidence label, collapsible reasoning, assumptions, and confidence panels, and a reflection prompt",
+                            "Wrote the post-task survey, ran the study, and analyzed the results across all five measures, including open-ended feedback",
+                            "Wrote a full ACM-format research paper covering the literature review, prototype, findings, and recommendations",
+                        ]}
+                    />
+
+                    <BulletSection
+                        title="Limitations & Next Iteration"
+                        items={[
+                            "The prototype used a scripted response, so the next step is a live, LLM-powered version tested with real AI output",
+                            "Every participant saw the standard tool first, so a follow-up should counterbalance the order to rule out order effects",
+                            "All four features were shown together, so isolating each one would show which features drive the improvement",
+                            "A longer study would show whether the benefits last after the novelty wears off",
                         ]}
                     />
 

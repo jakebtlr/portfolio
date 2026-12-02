@@ -29,7 +29,7 @@ const featuredWork = [
     label: "Human-Centered AI Research · Jan–May 2026",
     title: "AI Interface Sense-Making Study",
     summary:
-      "Framed a learning problem with AI chatbots, defined four success measures, prototyped a solution in Figma, tested it against existing AI tools in a user study, and turned the findings into design recommendations in an ACM-format paper.",
+      "Framed a learning problem with AI chatbots, defined five success measures, prototyped a solution in Figma, and tested it against existing AI tools. Participants rated their understanding 4.1/5, and most preferred the prototype for learning.",
     href: "/projects#research",
     cta: "View research",
     image: "/hcai-prototype.webp",
