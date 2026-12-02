@@ -39,6 +39,8 @@ export default function RockAutoShowcasePage() {
         description:
             "Comprehensive product view with detailed specifications, pricing, and similar product recommendations. Features clean layout with product imagery and clear call-to-action buttons.",
         image: "/product-detail.png",
+        why:
+            "Shoppers told us they couldn't see the actual part until they scrolled all the way down, and weren't sure it fit their car. Fit, price, and availability now come first.",
         tags: ["React", "Next.js", "Tailwind CSS"],
         },
         {
@@ -46,6 +48,8 @@ export default function RockAutoShowcasePage() {
         description:
             "Dynamic cart interface with real-time total calculations, quantity controls, and personalized vehicle context. Includes order summary sidebar with promo code functionality and security indicators.",
         image: "/shopping-cart.png",
+        why:
+            "Our research found shoppers wanted the full cost earlier and didn't fully trust the old cart. Live totals and visible security cues address both.",
         tags: ["React", "State Management", "PostgreSQL"],
         },
         {
@@ -53,6 +57,8 @@ export default function RockAutoShowcasePage() {
         description:
             "Side-by-side comparison tool enabling users to evaluate multiple products simultaneously. Features detailed specification tables and visual card comparison for informed purchasing decisions.",
         image: "/product-comparison.png",
+        why:
+            "At the comparison stage, shoppers felt anxious about fit and quality, faced with duplicate listings and vague brand tiers. Side-by-side specs make the difference clear.",
         tags: ["React", "TypeScript", "Data Visualization"],
         },
         {
@@ -60,6 +66,8 @@ export default function RockAutoShowcasePage() {
         description:
             "Multi-step checkout beginning with contact and shipping information collection. Clean form design with validation and persistent order summary for transparency throughout the process.",
         image: "/checkout-step1.png",
+        why:
+            "Interviewees called the old checkout clunky and said entering all their information was a pain. Splitting it into short steps keeps each one manageable.",
         tags: ["Form Validation", "UX Design", "Next.js"],
         },
         {
@@ -67,6 +75,8 @@ export default function RockAutoShowcasePage() {
         description:
             "Payment step with card information input and billing address collection. Features clear security messaging and a streamlined form layout. Payments are simulated; no real transactions are processed.",
         image: "/checkout-step2.png",
+        why:
+            "Users said they didn't feel safe entering card details on the old site, so this step leads with clear security messaging.",
         tags: ["Form Design", "Trust & Security UX", "TypeScript"],
         },
         {
@@ -74,6 +84,8 @@ export default function RockAutoShowcasePage() {
         description:
             "Post-purchase confirmation page featuring order timeline, itemized receipt, and next steps. Provides users with order tracking information and support contact options.",
         image: "/checkout-confirmation.png",
+        why:
+            "The journey map showed little communication after purchase, with no real-time tracking. The confirmation sets expectations with a timeline and next steps.",
         tags: ["UI/UX", "Order Management", "React"],
         },
     ];
@@ -124,7 +136,7 @@ export default function RockAutoShowcasePage() {
                         borderBottom: "3px solid #1a2332",
                     }}
                 >
-                    RockAuto Project Showcase - My Contributions
+                    RockAuto Project Showcase: My Contributions
                 </h3>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
@@ -204,6 +216,21 @@ export default function RockAutoShowcasePage() {
                                     }}
                                 >
                                     {item.description}
+                                </p>
+
+                                <p
+                                    style={{
+                                        fontSize: "0.9rem",
+                                        color: "#2c3e50",
+                                        lineHeight: "1.6",
+                                        margin: "0 0 1rem 0",
+                                        padding: "0.75rem 1rem",
+                                        backgroundColor: "#f8f9fa",
+                                        borderLeft: "3px solid #1a2332",
+                                    }}
+                                >
+                                    <strong>Why it&apos;s built this way: </strong>
+                                    {item.why}
                                 </p>
 
                                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>

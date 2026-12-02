@@ -199,6 +199,43 @@ function StatGrid({ stats }) {
     );
 }
 
+function InsightMap({ rows }) {
+    return (
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+            {rows.map((row) => (
+                <div
+                    key={row.feature}
+                    style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                        border: "1px solid #e1e8ed",
+                        borderRadius: "4px",
+                        overflow: "hidden",
+                    }}
+                >
+                    <div style={{ padding: "0.9rem 1rem", backgroundColor: "#f8f9fa" }}>
+                        <div style={insightLabelStyle}>What we found</div>
+                        <div style={{ fontSize: "0.9rem", color: "#4a5568", lineHeight: "1.6" }}>{row.insight}</div>
+                    </div>
+                    <div style={{ padding: "0.9rem 1rem", backgroundColor: "white" }}>
+                        <div style={insightLabelStyle}>What I built</div>
+                        <div style={{ fontSize: "0.9rem", color: "#1a2332", lineHeight: "1.6" }}>{row.feature}</div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+const insightLabelStyle = {
+    fontSize: "0.75rem",
+    fontWeight: 600,
+    color: "#718096",
+    textTransform: "uppercase",
+    letterSpacing: "0.5px",
+    marginBottom: "0.35rem",
+};
+
 function Figure({ href, src, alt, caption }) {
     return (
         <>
@@ -312,17 +349,18 @@ export default function ProjectsPage() {
                     />
 
                     <Lead>
-                        RockAuto sells a huge auto parts catalog through a dated, hard-to-navigate storefront. Our team
-                        redesigned the shopping experience end to end. I owned four of the core shopping flows (product
-                        detail, cart, checkout, and comparison) from discovery through delivery: I researched what shoppers
-                        needed, turned it into specs, designed the flows, and built them.
+                        RockAuto has a huge catalog and low prices, but a storefront that feels like it&apos;s from the early
+                        2000s. When we started, it had a 1.8/5 rating on Trustpilot and roughly 18M monthly visits, so even small
+                        usability gains matter at that scale. Our team researched why shoppers struggle and redesigned the
+                        experience. I owned four of the core shopping flows (product detail, cart, checkout, and comparison)
+                        from research through delivery, and built each one around a specific pain point we found.
                     </Lead>
 
                     <Snapshot
                         items={[
                             {
                                 label: "Problem",
-                                text: "Shoppers had trouble finding the right part, comparing options, and getting through checkout with confidence.",
+                                text: "A cluttered, outdated site where shoppers struggle to find the right part, can't tell options apart, and don't trust checkout.",
                             },
                             {
                                 label: "My role",
@@ -330,23 +368,100 @@ export default function ProjectsPage() {
                             },
                             {
                                 label: "Scope",
-                                text: "Product detail, cart, 3-step checkout, and side-by-side comparison, delivered over a 14-week lifecycle.",
+                                text: "Product detail, cart, 3-step checkout, and side-by-side comparison, delivered in a 3-sprint build within a 14-week project.",
                             },
                             {
                                 label: "Outcome",
-                                text: "All 4 flows shipped working, with sub-second page loads, and were presented to faculty and peers.",
+                                text: "All 4 flows shipped working, with sub-second page loads, and were demoed live to faculty and peers.",
                             },
                         ]}
                     />
 
+                    <div style={{ marginBottom: "1.5rem" }}>
+                        <SubHeading>Research Highlights</SubHeading>
+                        <StatGrid
+                            stats={[
+                                {
+                                    value: "10",
+                                    label: "User interviews",
+                                    note: "Watched people find and buy a part on RockAuto, plus a public survey of 28 shoppers.",
+                                },
+                                {
+                                    value: "17",
+                                    unit: " of 28",
+                                    label: "Said it was too cluttered",
+                                    note: "Half of survey respondents also called the design unappealing.",
+                                },
+                                {
+                                    value: "20",
+                                    unit: " of 28",
+                                    label: "Judge a site by its look",
+                                    note: "Said a website's appearance changes how they feel about it, so the dated design was costing trust.",
+                                },
+                                {
+                                    value: "3",
+                                    label: "Competitors analyzed",
+                                    note: "AutoZone, Advance Auto Parts, and O'Reilly all offered saved vehicles and VIN lookup. RockAuto offered neither.",
+                                },
+                            ]}
+                        />
+                    </div>
+
+                    <div style={{ marginBottom: "1.5rem" }}>
+                        <SubHeading>Who We Designed For</SubHeading>
+                        <Snapshot
+                            items={[
+                                {
+                                    label: "DIY Daniel · beginner",
+                                    text: "Does occasional repairs to save money. Finds the catalog confusing: “I could see it being confusing for someone who doesn't know car stuff.”",
+                                },
+                                {
+                                    label: "Mechanic Melissa · power user",
+                                    text: "Buys parts monthly and knows the site well, but wants faster ways to comb through options and keep her vehicle saved.",
+                                },
+                                {
+                                    label: "Simple Part Steve · occasional buyer",
+                                    text: "Just wants the right part to keep his car running. Liked the selection, “but I didn't like the design or how the information was organized.”",
+                                },
+                            ]}
+                        />
+                    </div>
+
+                    <div style={{ marginBottom: "1.5rem" }}>
+                        <SubHeading>From Insight to Feature</SubHeading>
+                        <p style={{ fontSize: "0.85rem", color: "#718096", margin: "0 0 0.75rem 0" }}>
+                            We mapped the shopping journey in five stages. These are the pain points behind the flows I owned.
+                        </p>
+                        <InsightMap
+                            rows={[
+                                {
+                                    insight: "Shoppers felt anxious about fit and quality, faced with duplicate listings, vague brand tiers, and tiny images.",
+                                    feature: "Comparison tool: specs and price side by side, so shoppers can weigh options without opening tabs.",
+                                },
+                                {
+                                    insight: "Product pages hid what matters. Shoppers couldn't see the part until they scrolled all the way down.",
+                                    feature: "Product detail page: fit, price, and availability up front, with large imagery and similar parts.",
+                                },
+                                {
+                                    insight: "Checkout felt suspicious. “The checkout with multiple warehouses is clunky,” and users didn't feel safe entering card details.",
+                                    feature: "3-step checkout: full cost visible on every step, clear security messaging, and fewer fields per step.",
+                                },
+                                {
+                                    insight: "After ordering, there was little communication or tracking.",
+                                    feature: "Order confirmation: an order timeline, itemized receipt, and clear next steps.",
+                                },
+                            ]}
+                        />
+                    </div>
+
                     <BulletSection
                         title="Product & Delivery"
                         items={[
-                            "Ran UI/UX research on the existing site and turned user and stakeholder needs into functional specs for each flow before building",
-                            "Scoped the purchase path into a 3-step checkout (shipping → payment → confirmation) with an order summary that stays visible throughout, so shoppers always know what they are paying for",
-                            "Added a comparison tool so shoppers can weigh specs and price side by side instead of switching between tabs",
-                            "Coordinated with a 6-person team on shared components and data so my flows fit cleanly with features built by teammates",
-                            "Presented the final product to faculty and peers, explaining the design decisions and technical tradeoffs behind it",
+                            "Interviewed users and helped synthesize the research into personas, a journey map, and How Might We questions that set the design direction",
+                            "Prioritized features with MoSCoW and validated the direction through user testing at multiple levels of fidelity, from wireframes to the working build",
+                            "Defined success metrics before building: cut clicks-to-part by 50%, raise conversion from 1–1.5% to 3–4%, lower cart abandonment by 20–30%, and lift satisfaction from 3.0 to 4.2+ out of 5",
+                            "Delivered on a 3-sprint roadmap with a risk register, a staging branch with peer review for larger changes, and a shared definition of done",
+                            "Presented and live-demoed the final product to faculty and peers, explaining the design decisions and technical tradeoffs behind it",
                         ]}
                     />
 
@@ -358,6 +473,14 @@ export default function ProjectsPage() {
                             "Implemented the multi-step checkout with form validation and a simulated payment step",
                             "Kept all four pages under one second to load through efficient React rendering and optimized PostgreSQL queries",
                             "Wrote every component in TypeScript with zero type errors",
+                        ]}
+                    />
+
+                    <BulletSection
+                        title="Retrospective"
+                        items={[
+                            "Research changed our scope: we expected a visual refresh, but testing showed unclear icons, pages that behaved differently than users expected, and search that returned far too many results, so we redesigned the flows themselves",
+                            "Workload concentrated on the members strongest in each area, and meeting times were hard to find. Next time I'd set a fixed weekly check-in and spread ownership more evenly from the first sprint",
                         ]}
                     />
 
