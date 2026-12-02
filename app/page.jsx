@@ -9,7 +9,7 @@ const featuredWork = [
     label: "Capstone · Aug–Dec 2025",
     title: "RockAuto.com E-Commerce Redesign",
     summary:
-      "Led the UI/UX research, design, and front-end build of four core shopping flows (product detail, cart, 3-step checkout, and comparison) with a 6-person team, using Next.js, React, TypeScript, and PostgreSQL.",
+      "Owned four core shopping flows (product detail, cart, 3-step checkout, and comparison) from discovery to delivery on a 6-person team over 14 weeks, turning user research into specs and shipping them in Next.js, React, TypeScript, and PostgreSQL.",
     href: "/projects/rockauto",
     cta: "View project showcase",
     image: "/product-detail.png",
@@ -19,7 +19,7 @@ const featuredWork = [
     label: "Backend Project · Apr–May 2026",
     title: "E-Commerce REST API",
     summary:
-      "Built a 17-endpoint REST API for products, orders, and reviews with JWT authentication, role-based access, and a layered architecture, using Node.js, Express, PostgreSQL, and Prisma.",
+      "Scoped, built, documented, and deployed a 17-endpoint store backend on my own, designed around business rules like customer permissions, price history, and accurate stock. Built with Node.js, Express, PostgreSQL, and Prisma.",
     href: "/projects#ecommerce-api",
     cta: "View project",
     image: "/ecommerce-api-docs.webp",
@@ -29,7 +29,7 @@ const featuredWork = [
     label: "Human-Centered AI Research · Jan–May 2026",
     title: "AI Interface Sense-Making Study",
     summary:
-      "Designed a Figma prototype that adds sense-making features to an AI chatbot to promote active learning, tested it in a within-subjects user study, and wrote up the findings as an ACM-format paper.",
+      "Framed a learning problem with AI chatbots, defined four success measures, prototyped a solution in Figma, tested it against existing AI tools in a user study, and turned the findings into design recommendations in an ACM-format paper.",
     href: "/projects#research",
     cta: "View research",
     image: "/hcai-prototype.webp",
