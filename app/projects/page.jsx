@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import LinkButton from "../components/LinkButton";
 import HeroCard, { heroRowStyle, heroRowLabelStyle, heroRowValueStyle } from "../components/HeroCard";
 
@@ -27,6 +27,55 @@ const sectionTitleStyle = {
     paddingBottom: "0.75rem",
     borderBottom: "3px solid #1a2332",
 };
+
+// Keeps the problem / role / scope / outcome summary visible and folds the full case study away.
+function CaseStudy({ id, children }) {
+    const [open, setOpen] = useState(false);
+    const buttonRef = useRef(null);
+
+    const toggle = () => {
+        const next = !open;
+        setOpen(next);
+        if (!next) buttonRef.current?.scrollIntoView({ block: "nearest" });
+    };
+
+    return (
+        <>
+            <button
+                ref={buttonRef}
+                type="button"
+                onClick={toggle}
+                aria-expanded={open}
+                aria-controls={id}
+                style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "0.5rem",
+                    width: "100%",
+                    padding: "0.75rem 1rem",
+                    marginBottom: "1.5rem",
+                    backgroundColor: open ? "#f8f9fa" : "white",
+                    color: "#1a2332",
+                    border: "1px solid #d1d9e0",
+                    borderRadius: "4px",
+                    fontSize: "0.95rem",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    scrollMarginTop: "calc(var(--header-height, 78px) + 1rem)",
+                }}
+            >
+                {open ? "Hide full case study" : "Read the full case study"}
+                <span aria-hidden="true" style={{ display: "inline-block", transform: open ? "rotate(180deg)" : "none" }}>
+                    ▾
+                </span>
+            </button>
+            <div id={id} hidden={!open}>
+                {children}
+            </div>
+        </>
+    );
+}
 
 function ProjectHeader({ title, meta }) {
     return (
@@ -377,6 +426,7 @@ export default function ProjectsPage() {
                         ]}
                     />
 
+                    <CaseStudy id="details-rockauto">
                     <div style={{ marginBottom: "1.5rem" }}>
                         <SubHeading>Research Highlights</SubHeading>
                         <StatGrid
@@ -562,6 +612,7 @@ export default function ProjectsPage() {
                         title="Technologies"
                         tags={["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Node.js"]}
                     />
+                    </CaseStudy>
 
                     <div>
                         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
@@ -633,6 +684,7 @@ export default function ProjectsPage() {
                         ]}
                     />
 
+                    <CaseStudy id="details-ecommerce">
                     <BulletSection
                         title="Product Decisions"
                         items={[
@@ -658,6 +710,7 @@ export default function ProjectsPage() {
                         title="Technologies"
                         tags={["Node.js", "Express", "PostgreSQL", "Prisma ORM", "JWT", "bcrypt", "OpenAPI / Swagger", "Render"]}
                     />
+                    </CaseStudy>
 
                     <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
                         <LinkButton href="https://ecommerce-api-u7bn.onrender.com/api/docs/" external>
@@ -719,6 +772,7 @@ export default function ProjectsPage() {
                         ]}
                     />
 
+                    <CaseStudy id="details-research">
                     <div style={{ marginBottom: "1.5rem" }}>
                         <SubHeading>Sense-Making Features</SubHeading>
                         <div
@@ -846,6 +900,7 @@ export default function ProjectsPage() {
                         title="Methods & Tools"
                         tags={["Figma", "User Research", "Within-Subjects Study", "Usability Testing", "Literature Review", "ACM Research Paper"]}
                     />
+                    </CaseStudy>
 
                     <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
                         <LinkButton href="https://acrobat.adobe.com/id/urn:aaid:sc:US:40c53d62-2663-44fa-a8bc-ba8d5ddbb98b" external>
