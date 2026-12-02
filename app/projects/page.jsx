@@ -468,8 +468,27 @@ export default function ProjectsPage() {
                     <div style={{ marginBottom: "1.5rem" }}>
                         <SubHeading>Validation & Iteration</SubHeading>
                         <p style={{ fontSize: "0.85rem", color: "#718096", margin: "0 0 0.75rem 0" }}>
-                            Think-aloud usability testing of the high-fidelity prototype with 6 participants, before development
-                            began.
+                            We tested at every stage, from rough wireframes to the working build, and fixed what each round found
+                            before moving on.
+                        </p>
+                        <Snapshot
+                            items={[
+                                {
+                                    label: "Round 1 · Wireframes · 8 users",
+                                    text: "Cart and checkout felt clear to 7 of 8. But 7 of 8 couldn't find where to save their vehicle, and pages lacked labels.",
+                                },
+                                {
+                                    label: "Round 2 · Hi-fi prototype · 6 users",
+                                    text: "95% task completion and 100% completed checkout. Adding a third part to compare was the top remaining issue.",
+                                },
+                                {
+                                    label: "Round 3 · Working build",
+                                    text: "Testers found a part, added it to the cart, and checked out in the working app. They expected a confirmation after adding to cart.",
+                                },
+                            ]}
+                        />
+                        <p style={{ fontSize: "0.85rem", color: "#718096", margin: "0 0 0.75rem 0" }}>
+                            Round 2 in detail: think-aloud testing of the high-fidelity prototype, before development began.
                         </p>
                         <StatGrid
                             stats={[
@@ -502,10 +521,10 @@ export default function ProjectsPage() {
                     <BulletSection
                         title="What Testing Changed"
                         items={[
-                            "Ranked every issue on a severity × frequency priority matrix so fixes went to what hurt the most users first",
-                            "Compare (top priority): added a “View More” cue and a “Browse to add more products” prompt so users can find the third slot",
-                            "Missing feedback: added success toasts after key actions, since users kept asking “Did that actually save?”",
-                            "Unclear icons: added hover tooltips to the garage icon instead of adding text that would clutter the header",
+                            "Ranked issues from both prototype rounds on a severity × frequency priority matrix so fixes went to what hurt the most users first",
+                            "Round 1: moved saved vehicles out of the cart into a “My Garage” reached from the account menu and sign-up, and added Add to Cart and Compare buttons to search results after a tester asked, “Where do I go from the search bar to the cart?”",
+                            "Round 2: added a “View More” cue and a “Browse to add more products” prompt so users find the third comparison slot, plus hover tooltips on unclear icons",
+                            "Rounds 2 and 3: added confirmation messages after key actions like saving a vehicle or adding to cart, since users kept asking “Did that actually save?”",
                         ]}
                     />
 
@@ -515,7 +534,7 @@ export default function ProjectsPage() {
                             "Interviewed users and helped synthesize the research into personas, a journey map, and How Might We questions that set the design direction",
                             "Defined success metrics before building: cut clicks-to-part by 50%, raise conversion from 1–1.5% to 3–4%, lower cart abandonment by 20–30%, and lift satisfaction from 3.0 to 4.2+ out of 5",
                             "Handed off to development with a design system (color, type, and spacing tokens, 15 components with defined states, and WCAG 4.5:1 text contrast) plus a scoped MVP and later enhancement phases",
-                            "Delivered on a 3-sprint roadmap with a risk register, a staging branch with peer review for larger changes, and a shared definition of done",
+                            "Delivered on a 3-sprint roadmap with a risk register, a staging branch with peer review for larger changes, and a shared definition of done. Cart and checkout were working against the PostgreSQL API by Sprint 2, and comparison followed in Sprint 3",
                             "Presented and live-demoed the final product to faculty and peers, explaining the design decisions and technical tradeoffs behind it",
                         ]}
                     />

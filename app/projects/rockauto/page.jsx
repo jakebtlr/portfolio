@@ -49,7 +49,7 @@ export default function RockAutoShowcasePage() {
             "Dynamic cart interface with real-time total calculations, quantity controls, and personalized vehicle context. Includes order summary sidebar with promo code functionality and security indicators.",
         image: "/shopping-cart.png",
         why:
-            "Our research found shoppers wanted the full cost earlier and didn't fully trust the old cart. Live totals and visible security cues address both.",
+            "Our research found shoppers wanted the full cost earlier and didn't fully trust the old cart. Live totals and visible security cues address both. When we tested the working build, users expected a confirmation after adding an item, so we added a notification.",
         tags: ["React", "State Management", "PostgreSQL"],
         },
         {
